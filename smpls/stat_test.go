@@ -3,7 +3,7 @@ package smpls
 import (
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 // expVals contains the expected values for the Stat
