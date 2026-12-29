@@ -179,15 +179,24 @@ func (s Stat) StdDev() float64 {
 
 // String prints the statistics from the given values
 func (s Stat) String() string {
+	return s.StringWithFormat("%8.2e")
+}
+
+// StringWithFormat returns the same summary as String, applying format
+// to each floating-point value. The format is a fmt.Sprintf format for
+// one float64, for example "%.1f ms". The observation count is unchanged.
+func (s Stat) StringWithFormat(format string) string {
 	minimum, meanMin, avg, sd, maximum, meanMax, count := s.Vals()
+	value := func(v float64) string { return fmt.Sprintf(format, v) }
 
 	return fmt.Sprintf(
 		"%7d observations,"+
-			" min: %8.2e (%8.2e),"+
-			" avg: %8.2e,"+
-			" max: %8.2e (%8.2e),"+
-			" SD: %8.2e",
-		count, minimum, meanMin, avg, maximum, meanMax, sd)
+			" min: %s (%s),"+
+			" avg: %s,"+
+			" max: %s (%s),"+
+			" SD: %s",
+		count, value(minimum), value(meanMin), value(avg),
+		value(maximum), value(meanMax), value(sd))
 }
 
 // Hist returns a string showing the histogram of values

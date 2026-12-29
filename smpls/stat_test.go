@@ -90,6 +90,23 @@ func TestStat(t *testing.T) {
 	}
 }
 
+func TestStatStringWithFormat(t *testing.T) {
+	s := NewStatOrPanic("ms", StatMinMaxCount(2))
+	s.Add(1, 2, 3, 6)
+
+	want := "      4 observations, min: 1.0 ms (1.5 ms), avg: 3.0 ms," +
+		" max: 6.0 ms (4.5 ms), SD: 1.9 ms"
+	if got := s.StringWithFormat("%.1f ms"); got != want {
+		t.Errorf("StringWithFormat: got %q, want %q", got, want)
+	}
+
+	want = "      4 observations, min: 1.00e+00 (1.50e+00), avg: 3.00e+00," +
+		" max: 6.00e+00 (4.50e+00), SD: 1.87e+00"
+	if got := s.String(); got != want {
+		t.Errorf("String: got %q, want %q", got, want)
+	}
+}
+
 // expectedCacheEntries returns the expected number of entries in the cache
 func expectedCacheEntries(size, count int) int {
 	cacheSize := size
